@@ -178,15 +178,6 @@ version = "0.0.1"
 source = { git = "https://github.com/rschwiebert/dart_data.git?rev=9ec384eea68a7661f660c9e81668967dc6e8b47c#9ec384eea68a7661f660c9e81668967dc6e8b47c" }
 
 [[package]]
-name = "dj-database-url"
-version = "0.5.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/01/c4/98fbf678e810029be8078419f7bba626aafa2e81bc38748757db954c477c/dj-database-url-0.5.0.tar.gz", hash = "sha256:4aeaeb1f573c74835b0686a2b46b85990571159ffc21aa57ecd4d1e1cb334163", size = 5482, upload-time = "2018-03-01T18:39:51.842Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/d4/a6/4b8578c1848690d0c307c7c0596af2077536c9ef2a04d42b00fabaa7e49d/dj_database_url-0.5.0-py2.py3-none-any.whl", hash = "sha256:851785365761ebe4994a921b433062309eb882fedd318e1b0fcecc607ed02da9", size = 5502, upload-time = "2018-03-01T18:39:49.412Z" },
-]
-
-[[package]]
 name = "django"
 version = "5.2.18"
 source = { registry = "https://pypi.org/simple" }
@@ -351,12 +342,6 @@ wheels = [
 ]
 
 [[package]]
-name = "psycopg2"
-version = "2.9.10"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/62/51/2007ea29e605957a17ac6357115d0c1a1b60c8c984951c19419b3474cdfd/psycopg2-2.9.10.tar.gz", hash = "sha256:12ec0b40b0273f95296233e8750441339298e6a572f7039da5b260e3c8b60e11", size = 385672, upload-time = "2024-10-16T11:24:54.832Z" }
-
-[[package]]
 name = "ptyprocess"
 version = "0.7.0"
 source = { registry = "https://pypi.org/simple" }
@@ -438,7 +423,6 @@ dependencies = [
     { name = "certifi" },
     { name = "cryptography" },
     { name = "dart-data" },
-    { name = "dj-database-url" },
     { name = "django" },
     { name = "django-mathfilters" },
     { name = "django-publications" },
@@ -447,7 +431,6 @@ dependencies = [
     { name = "model-mommy" },
     { name = "mpmath" },
     { name = "pillow" },
-    { name = "psycopg2" },
     { name = "pyopenssl" },
     { name = "pytz" },
     { name = "pyyaml" },
@@ -474,7 +457,6 @@ requires-dist = [
     { name = "certifi", specifier = "==2026.10.18" },
     { name = "cryptography", specifier = "==50.0.0" },
     { name = "dart-data", git = "https://github.com/rschwiebert/dart_data.git?rev=9ec384eea68a7661f660c9e81668967dc6e8b47c" },
-    { name = "dj-database-url", specifier = "==0.5.0" },
     { name = "django", specifier = "==5.2.18" },
     { name = "django-mathfilters", specifier = "==0.4.0" },
     { name = "django-publications", git = "https://github.com/rschwiebert/django-publications?rev=develop" },
@@ -483,7 +465,6 @@ requires-dist = [
     { name = "model-mommy", specifier = "==1.6.0" },
     { name = "mpmath", specifier = "==1.3.0" },
     { name = "pillow", specifier = "==13" },
-    { name = "psycopg2", specifier = "==2.9.10" },
     { name = "pyopenssl", specifier = "==26.4.0" },
     { name = "pytz", specifier = "==2021.3" },
     { name = "pyyaml", specifier = "==6.0.2" },

@@ -16,5 +16,3 @@ DATABASES['default'] = {
 }
 DATABASES['test'] = DATABASES['default'].copy()
 DATABASES['test']['NAME'] = 'test_ringapp'
-
-#INSTALLED_APPS.append('django_extensions')
