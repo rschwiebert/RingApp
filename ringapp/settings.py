@@ -5,7 +5,6 @@ Django settings for ringapp project.
 import os
 import boto3
 import django
-import dj_database_url
 from django.utils.translation import gettext
 
 django.utils.translation.ugettext = gettext
@@ -29,9 +28,6 @@ if not os.path.exists(SQLITE_PATH):
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
-
-LOGIN_URL = '/login'
-LOGIN_REDIRECT_URL = '/profile'
 
 # Application definition
 
@@ -87,24 +83,6 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'ringapp.wsgi.application'
 
-# Password validation
-# https://docs.djangoproject.com/en/1.11/ref/settings/#auth-password-validators
-
-AUTH_PASSWORD_VALIDATORS = [
-    {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
-    },
-]
-
 # Internationalization
 # https://docs.djangoproject.com/en/1.11/topics/i18n/
 
@@ -135,21 +113,8 @@ ADMINS = [('webmaster',)]
 
 DATABASES = {
     'default': {
-        'ATOMIC_REQUESTS': False,
-        'AUTOCOMMIT': True,
-        'CONN_MAX_AGE': 600,
-        'ENGINE': 'django.db.backends.postgresql',
-        'HOST': 'localhost',
-        'NAME': 'ringapp',
-        'OPTIONS': {'sslmode': 'disable'},
-        'PASSWORD': 'ringapp',
-        'PORT': 5432,
-        'TEST': {'CHARSET': None,
-                 'COLLATION': None,
-                 'MIRROR': None,
-                 'NAME': None},
-        'TIME_ZONE': None,
-        'USER': 'ringapp'},
+        "ENGINE": "django.db.backends.dummy",
+    },
     'ringapp_data': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': SQLITE_PATH
@@ -201,7 +166,6 @@ LOGGING = {
 
 # BEGIN INLINED CONTENT FROM DEPRECATED django_heroku
 MAX_CONN_AGE = 600
-DATABASES['default'] = dj_database_url.config(conn_max_age=MAX_CONN_AGE, ssl_require=True)
 
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 STATIC_URL = '/static/'
@@ -235,5 +199,6 @@ EXPORT_ROOT_DIR = os.environ.get('EXPORT_ROOT_DIR')
 SECURE_SSL_REDIRECT = True
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
+SESSION_ENGINE = 'django.contrib.sessions.backends.file'
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
