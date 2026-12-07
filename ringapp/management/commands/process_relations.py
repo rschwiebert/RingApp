@@ -14,7 +14,7 @@ from datalog.souffle_utils import DL_DIR
 
 from django.core.management import BaseCommand, CommandError
 
-from ringapp.models import RingProperty
+from ringapp.models import Relation, RingProperty
 
 logger = logging.getLogger(__name__)
 
@@ -71,8 +71,10 @@ class Command(BaseCommand):
             os.remove(fn.path)
 
         logger.debug('building ring_relation.facts')
+        existing_relations = set()
         with open(DL_DIR / 'inputs' / 'ring_relation.facts', 'w') as f:
             for rel in ringapp.models.Relation.objects.all():
+                existing_relations.add((rel.first_id, rel.relation_type, rel.second_id))
                 f.write(f'{rel.first_id}\t{rel.relation_type}\t{rel.second_id}\n')
 
         logger.debug('building property_metaproperty.facts')
@@ -137,12 +139,28 @@ class Command(BaseCommand):
         with open('outputs/output_ring_property.csv') as found:
             discovered = [line.strip() for line in found.readlines()]
 
+        with open('outputs/output_ring_relation.csv') as found:
+            discovered_relations = []
+            for line in found.readlines():
+                first_id, rtype, second_id = line.strip().split('\t')
+                key = (int(first_id), rtype, int(second_id))
+                if key not in existing_relations:
+                    discovered_relations.append(key)
+
         if options['record'] is True:
-            if not discovered:
+            if not discovered and not discovered_relations:
                 logger.info("Nothing new discovered")
                 return
             logger.info('Recording discoveries')
             with transaction.atomic():
+                for first_id, rtype, second_id in discovered_relations:
+                    Relation.objects.get_or_create(
+                        first_id=first_id,
+                        relation_type=rtype,
+                        second_id=second_id,
+                        defaults={'note': 'relationlogic.dl'},
+                    )
+
                 for line in discovered:
                     line = line.split('\t')
                     reason = explain(*line)
@@ -168,6 +186,8 @@ class Command(BaseCommand):
                     rp.save()
 
         else:
+            for first_id, rtype, second_id in discovered_relations:
+                print(f"ring={first_id} {rtype} ring={second_id}")
             for line in discovered:
                 line = line.split('\t')
                 reason = explain(*line)
