@@ -2,12 +2,14 @@
 .decl property_metaproperty(property: number,mode: symbol,metaproperty: symbol)
 .decl ring_property(ring: number,mode: symbol,property: number,side: number, second_ring: number, metaproperty: symbol)
 .decl output_ring_property(ring: number,mode: symbol,property: number,side: number, second_ring: number, metaproperty: symbol)
+.decl output_ring_relation(first: number,rtype: symbol,second: number)
 .decl ring_property_contradictions(ring: number,property: number)
 
 .input ring_relation
 .input property_metaproperty
 .input ring_property
 .output output_ring_property
+.output output_ring_relation
 .output ring_property_contradictions
 
 {% for relation_type, transitive, symmetric in data %}
@@ -19,9 +21,13 @@ ring_relation(Y,"{{ relation_type }}",X):-ring_relation(X,"{{ relation_type }}",
 {% endif %}
 {% endfor %}
 
+ring_relation(X,"MORITA_EQ_TO",Y):-ring_relation(X,"MATRIX_RING_OF",Y).
+ring_relation(X,"MORITA_EQ_TO",Y):-ring_relation(X,"FULL_CORNER_OF",Y).
+
 ring_property(R,"has",P,N,S,M):-property_metaproperty(P,"has",M),ring_property(S,"has",P,N,A,B),ring_relation(R,M,S).
 ring_property(S,"lacks",P,N,R,M):-property_metaproperty(P,"has",M),ring_property(R,"lacks",P,N,A,B),ring_relation(R,M,S).
 
 
 output_ring_property(R,M,P,N,S,T):-ring_property(R,M,P,N,S,T),!ring_property(R,M,P,N,0,""),R!=S,R!=0.
+output_ring_relation(X,"MORITA_EQ_TO",Y):-ring_relation(X,"MORITA_EQ_TO",Y),X!=Y.
 ring_property_contradictions(R,P):-ring_property(R,"has",P,N,A,B),ring_property(R,"lacks",P,N,C,D).
