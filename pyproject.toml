@@ -21,7 +21,7 @@ dependencies = [
     "pytz==2021.3",
     "pyyaml==6.0.2",
     "six==1.17.0",
-    "sqlparse==0.6.0",
+    "sqlparse==0.6.1",
     "sympy==1.12",
     "whitenoise==6.12.0",
     "dart-data",
